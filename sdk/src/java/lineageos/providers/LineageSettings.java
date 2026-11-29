@@ -2962,13 +2962,18 @@ public final class LineageSettings {
                 sBooleanValidator;
 
         /**
-         * Whether to use black theme for dark mode
+         * Pure black level of the dark theme
+         * 0 = off
+         * 1 = black background with grey cards
+         * 2 = black with lifted cards and outlines
+         * 3 = pixels off on every surface
          * @hide
          */
         public static final String BERRY_BLACK_THEME = "berry_black_theme";
 
         /** @hide */
-        public static final Validator BERRY_BLACK_THEME_VALIDATOR = sBooleanValidator;
+        public static final Validator BERRY_BLACK_THEME_VALIDATOR =
+                new InclusiveIntegerRangeValidator(0, 3);
         // endregion
 
         /**
